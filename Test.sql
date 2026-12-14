@@ -1,3 +1,4 @@
+-- =========================    Phase One   ============================
 -- SECTION 2 ...
 
 -- Database Creation
@@ -104,4 +105,55 @@ DROP COLUMN Mail
 USE test 
 DROP TABLE students
 
---
+-- =========================    Phase Two   ============================
+    
+USE test;
+GO
+    
+INSERT INTO Incidents
+(IncidentTypeID, StationID, Address, Reported_At, ClosedAt,DangerLevel, CasualtiesCount, Damage, Status)
+VALUES
+(1, 1, 'Nasr City',   '2026-01-01 10:00', '2026-01-01 14:00', 5, 2, 50000, 'closed'),
+(2, 2, 'Giza',        '2026-01-02 12:00', NULL,               3, 0, 10000, 'in progress'),
+(3, 3, 'Alexandria',  '2026-01-03 15:00', NULL,               2, 1,  5000, 'reported'),
+(4, 4, 'Mansoura',    '2026-01-04 09:00', '2026-01-04 13:00', 4, 3, 30000, 'closed'),
+(5, 5, 'Tanta',       '2026-01-05 18:00', NULL,               1, 0,  2000, 'reported'),
+(1, 1, 'Heliopolis',  '2026-01-07 08:00', NULL,               2, 0,  1000, 'reported');
+GO
+
+INSERT INTO Reports
+(Incident_ID, Report_Date, Report_Description, Reports_Status)
+VALUES
+(1, '2026-01-01', 'Building fire report','Complete'),
+(2, '2026-01-02', 'Car accident report','Pending'),
+(3, '2026-01-03', 'Rescue report','Complete'),
+(4, '2026-01-04', 'Forest fire report','Pending'),
+(5, '2026-01-05', 'Industrial fire report','Complete'),
+(1, '2026-01-06', 'Temporary report for deletion','Pending');
+GO
+    
+DELETE FROM Reports
+WHERE Report_Description = 'Temporary report for deletion';
+GO
+
+SELECT r.Report_ID, r.Report_Date, r.Reports_Status, i.Incident_ID, i.Address, i.Status AS Incident_Status
+FROM Reports AS r
+RIGHT JOIN Incidents AS i
+ON r.Incident_ID = i.Incident_ID
+ORDER BY i.Incident_ID;
+GO
+
+SELECT i.Incident_ID,i.Address,r.Report_ID,r.Report_Description,r.Reports_Status
+FROM Incidents AS i
+FULL OUTER JOIN Reports AS r
+ON i.Incident_ID = r.Incident_ID
+ORDER BY i.Incident_ID;
+GO
+
+SELECT COUNT(*) AS Total_Incidents
+FROM Incidents;
+GO
+
+SELECT SUM(Damage) AS Total_Damage
+FROM Incidents;
+GO
